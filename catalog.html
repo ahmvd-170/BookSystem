@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كتالوج الكتب | المكتبة الإلكترونية</title>
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">المكتبة الإلكترونية</h2>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="catalog.html" class="active">الكتب</a>
+      <a href="details-book.html">تفاصيل الكتاب</a>
+      <a href="cart.html">عربة التسوق <span id="cartCount">0</span></a>
+      <a href="checkout.html">إتمام الشراء</a>
+      <a href="orders-my.html">طلباتي</a>
+      <a href="admin.html">لوحة التحكم</a>
+      <a href="profile.html">حسابي</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>كتالوج الكتب</h1>
+
+    <div class="top-bar">
+      <input type="text" id="search" placeholder="ابحث بالعنوان أو المؤلف" oninput="showBooks()">
+    </div>
+
+    <div class="layout">
+      <aside class="box">
+        <h3>تصفية النتائج</h3>
+        <p><b>التصنيف</b></p>
+        <label><input type="checkbox" class="cat" value="رواية" onchange="showBooks()"> رواية</label>
+        <label><input type="checkbox" class="cat" value="أدب عالمي" onchange="showBooks()"> أدب عالمي</label>
+        <label><input type="checkbox" class="cat" value="سيرة ذاتية" onchange="showBooks()"> سيرة ذاتية</label>
+        <label><input type="checkbox" class="cat" value="تاريخ" onchange="showBooks()"> تاريخ</label>
+        <label><input type="checkbox" class="cat" value="تطوير الذات" onchange="showBooks()"> تطوير الذات</label>
+      </aside>
+
+      <section>
+        <p id="count"></p>
+        <div class="grid" id="booksGrid"></div>
+        <div class="pager" id="pager"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>@ 2026 المكتبة الإلكترونية — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script src="catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طلباتي | المكتبة الإلكترونية</title>
+  <link rel="stylesheet" href="orders-my.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">المكتبة الإلكترونية</h2>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="catalog.html">الكتب</a>
+      <a href="details-book.html">تفاصيل الكتاب</a>
+      <a href="cart.html">عربة التسوق <span id="cartCount">0</span></a>
+      <a href="checkout.html">إتمام الشراء</a>
+      <a href="orders-my.html" class="active">طلباتي</a>
+      <a href="admin.html">لوحة التحكم</a>
+      <a href="profile.html">حسابي</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>طلباتي</h1>
+
+    <div class="tabs">
+      <button class="btn light active" onclick="filterOrders('all', this)">جميع الطلبات</button>
+      <button class="btn light" onclick="filterOrders('current', this)">قيد التنفيذ</button>
+      <button class="btn light" onclick="filterOrders('done', this)">المكتملة</button>
+      <button class="btn light" onclick="filterOrders('cancelled', this)">الملغاة</button>
+    </div>
+
+    <div id="ordersList"></div>
+  </main>
+
+  <footer class="footer">
+    <p>@ 2026 المكتبة الإلكترونية — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script src="orders-my.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المسؤول | المكتبة الإلكترونية</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">المكتبة الإلكترونية</h2>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="catalog.html">الكتب</a>
+      <a href="details-book.html">تفاصيل الكتاب</a>
+      <a href="cart.html">عربة التسوق <span id="cartCount">0</span></a>
+      <a href="checkout.html">إتمام الشراء</a>
+      <a href="orders-my.html">طلباتي</a>
+      <a href="admin.html" class="active">لوحة التحكم</a>
+      <a href="profile.html">حسابي</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>لوحة تحكم المسؤول</h1>
+
+    <div class="kpis">
+      <div class="box"><p>إجمالي الكتب في الكتالوج</p><h2 id="kpiBooks">0</h2></div>
+      <div class="box"><p>إجمالي الطلبات</p><h2 id="kpiOrders">0</h2></div>
+      <div class="box"><p>كتب أوشكت على النفاد</p><h2 id="kpiLow">0</h2></div>
+      <div class="box"><p>إجمالي المبيعات</p><h2 id="kpiSales">0</h2></div>
+    </div>
+
+    <div class="box">
+      <div class="box-top">
+        <h2>إدارة الكتب والمخزون</h2>
+        <button class="btn gold" onclick="openModal()">+ إضافة كتاب جديد</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>الكتاب</th><th>السعر</th><th>الكمية</th><th>الحالة</th><th>الإجراءات</th></tr>
+          </thead>
+          <tbody id="booksTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>إدارة طلبات العملاء</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>رقم الطلب</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th></tr>
+          </thead>
+          <tbody id="ordersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal" id="bookModal">
+      <div class="modal-box">
+        <h2 id="modalTitle">إضافة كتاب جديد</h2>
+        <form id="bookForm" onsubmit="saveBook(event)">
+          <label>عنوان الكتاب <input type="text" id="bTitle" required></label>
+          <label>المؤلف <input type="text" id="bAuthor" required></label>
+          <label>التصنيف
+            <select id="bCategory">
+              <option>رواية</option>
+              <option>أدب عالمي</option>
+              <option>سيرة ذاتية</option>
+              <option>تاريخ</option>
+              <option>تطوير الذات</option>
+            </select>
+          </label>
+          <label>السعر (ج.م) <input type="number" id="bPrice" min="1" required></label>
+          <label>الكمية في المخزون <input type="number" id="bStock" min="0" required></label>
+          <button class="btn gold">حفظ</button>
+          <button type="button" class="btn light" onclick="closeModal()">إلغاء</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>@ 2026 المكتبة الإلكترونية — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

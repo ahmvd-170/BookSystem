@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرئيسية | المكتبة الإلكترونية</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">المكتبة الإلكترونية</h2>
+    <nav>
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="catalog.html">الكتب</a>
+      <a href="details-book.html">تفاصيل الكتاب</a>
+      <a href="cart.html">عربة التسوق <span id="cartCount">0</span></a>
+      <a href="checkout.html">إتمام الشراء</a>
+      <a href="orders-my.html">طلباتي</a>
+      <a href="admin.html">لوحة التحكم</a>
+      <a href="profile.html">حسابي</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>اقرأ ما يستحق وقتك</h1>
+      <p>عناوين مختارة من الأدب والتاريخ والعلوم، تصلك إلى باب البيت.</p>
+      <form action="catalog.html">
+        <input type="text" name="q" placeholder="ابحث بعنوان الكتاب أو المؤلف">
+        <button class="btn gold">بحث</button>
+      </form>
+    </section>
+
+    <h2>الأكثر مبيعًا</h2>
+    <div class="grid" id="bestSellers"></div>
+
+    <h2>وصل حديثًا</h2>
+    <div class="grid" id="newBooks"></div>
+
+    <h2>التصنيفات الأدبية</h2>
+    <div class="categories">
+      <a href="catalog.html?cat=رواية">رواية</a>
+      <a href="catalog.html?cat=أدب عالمي">أدب عالمي</a>
+      <a href="catalog.html?cat=سيرة ذاتية">سيرة ذاتية</a>
+      <a href="catalog.html?cat=تاريخ">تاريخ</a>
+      <a href="catalog.html?cat=تطوير الذات">تطوير الذات</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>@ 2026 المكتبة الإلكترونية — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

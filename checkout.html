@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الشراء | المكتبة الإلكترونية</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">المكتبة الإلكترونية</h2>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="catalog.html">الكتب</a>
+      <a href="details-book.html">تفاصيل الكتاب</a>
+      <a href="cart.html">عربة التسوق <span id="cartCount">0</span></a>
+      <a href="checkout.html" class="active">إتمام الشراء</a>
+      <a href="orders-my.html">طلباتي</a>
+      <a href="admin.html">لوحة التحكم</a>
+      <a href="profile.html">حسابي</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>إتمام الشراء</h1>
+
+    <form class="checkout-layout" onsubmit="placeOrder(event)">
+      <div class="box">
+        <h2>بيانات التوصيل</h2>
+        <label>الاسم الكامل <input type="text" required></label>
+        <label>رقم الهاتف <input type="tel" required pattern="01[0-9]{9}" title="رقم هاتف مصري من 11 رقم"></label>
+        <label>البريد الإلكتروني <input type="email" required></label>
+        <label>المدينة <input type="text" required></label>
+        <label>العنوان التفصيلي <input type="text" required></label>
+        <label>ملاحظات التوصيل <input type="text"></label>
+
+        <h2>طريقة الدفع</h2>
+        <label><input type="radio" name="pay" value="card" checked onchange="togglePay()"> الدفع بالبطاقة الائتمانية</label>
+        <label><input type="radio" name="pay" value="cash" onchange="togglePay()"> الدفع عند الاستلام</label>
+
+        <div id="cardFields">
+          <label>اسم حامل البطاقة <input type="text" class="cardInput" required></label>
+          <label>رقم البطاقة <input type="text" class="cardInput" required pattern="[0-9]{16}" title="16 رقم"></label>
+          <label>تاريخ الانتهاء <input type="text" class="cardInput" required placeholder="MM/YY"></label>
+          <label>CVV <input type="text" class="cardInput" required pattern="[0-9]{3}" title="3 أرقام"></label>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>مراجعة الطلب</h2>
+        <div id="orderList"></div>
+        <h3>الإجمالي: <span id="total">0</span> ج.م</h3>
+        <button class="btn gold">تأكيد وإرسال الطلب</button>
+      </div>
+    </form>
+
+    <div class="modal" id="successModal">
+      <div class="modal-box">
+        <h2>تم استلام طلبك</h2>
+        <p>رقم الطلب المرجعي: <b id="orderNumber"></b></p>
+        <a class="btn" href="orders-my.html">تتبع طلبي</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>@ 2026 المكتبة الإلكترونية — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الكتاب | المكتبة الإلكترونية</title>
+  <link rel="stylesheet" href="details-book.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">المكتبة الإلكترونية</h2>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="catalog.html">الكتب</a>
+      <a href="details-book.html" class="active">تفاصيل الكتاب</a>
+      <a href="cart.html">عربة التسوق <span id="cartCount">0</span></a>
+      <a href="checkout.html">إتمام الشراء</a>
+      <a href="orders-my.html">طلباتي</a>
+      <a href="admin.html">لوحة التحكم</a>
+      <a href="profile.html">حسابي</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="details">
+      <div class="big-cover" id="cover"></div>
+
+      <div>
+        <h1 id="title"></h1>
+        <p class="author" id="author"></p>
+        <p><span class="stars" id="stars"></span> <span id="stock"></span></p>
+        <p class="big-price" id="price"></p>
+        <p id="desc"></p>
+
+        <div class="buy">
+          <button class="btn light" onclick="changeQty(-1)">-</button>
+          <span id="qty">1</span>
+          <button class="btn light" onclick="changeQty(1)">+</button>
+          <button class="btn gold" id="addBtn" onclick="addThis()">إضافة إلى عربة التسوق</button>
+        </div>
+
+        <table id="specs"></table>
+      </div>
+    </div>
+
+    <h2>كتب مشابهة قد تعجبك</h2>
+    <div class="grid" id="similar"></div>
+  </main>
+
+  <footer class="footer">
+    <p>@ 2026 المكتبة الإلكترونية — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script src="details-book.js"></script>
+</body>
+</html>

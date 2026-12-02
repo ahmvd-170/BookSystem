@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عربة التسوق | المكتبة الإلكترونية</title>
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">المكتبة الإلكترونية</h2>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="catalog.html">الكتب</a>
+      <a href="details-book.html">تفاصيل الكتاب</a>
+      <a href="cart.html" class="active">عربة التسوق <span id="cartCount">0</span></a>
+      <a href="checkout.html">إتمام الشراء</a>
+      <a href="orders-my.html">طلباتي</a>
+      <a href="admin.html">لوحة التحكم</a>
+      <a href="profile.html">حسابي</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>عربة التسوق</h1>
+
+    <div class="cart-layout" id="cartContent">
+      <div class="box table-wrap">
+        <table>
+          <thead>
+            <tr><th>الكتاب</th><th>سعر الوحدة</th><th>الكمية</th><th>الإجمالي</th><th></th></tr>
+          </thead>
+          <tbody id="cartItems"></tbody>
+        </table>
+        <div class="cart-buttons">
+          <a class="btn light" href="catalog.html">مواصلة التسوق</a>
+          <button class="btn red" onclick="clearCart()">إفراغ العربة</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>ملخص الطلب</h3> 
+        <p>المجموع الفرعي: <span id="subtotal">0</span> ج.م</p>
+        <p>الشحن: <span id="shipping">0</span> ج.م</p>
+        <h3>الإجمالي: <span id="total">0</span> ج.م</h3>
+        <a class="btn gold" href="checkout.html">المتابعة إلى الدفع</a>
+      </div>
+    </div>
+
+    <div class="box empty" id="emptyCart" style="display: none;">
+      <h2>عربتك فارغة</h2>
+      <p>لم تضف أي كتاب بعد.</p>
+      <a class="btn gold" href="catalog.html">مواصلة التسوق</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>@ 2026 المكتبة الإلكترونية — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>
